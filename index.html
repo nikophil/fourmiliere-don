@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Don à La Fourmilière</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1b; --bg: #fafaf7; --muted: #5c5c57; --accent: #2f6f4f; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececea; --bg: #161615; --muted: #a8a8a2; --accent: #7cc49d; } }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  a { color: var(--accent); }
+  iframe { display: block; width: 100%; height: 900px; border: 0; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Don à La Fourmilière</h1>
+  <p id="intro">Merci de soutenir La Fourmilière. HelloAsso vous enverra le reçu fiscal (réduction d'impôt de 66 %).</p>
+  <p>Le formulaire ne s'affiche pas ? <a id="direct" href="#">Ouvrir la page de don sur HelloAsso</a>.</p>
+  <iframe id="helloasso" title="Formulaire de don HelloAsso" allow="payment"></iframe>
+</main>
+<script>
+  // Personal values arrive in the link (?montant=55,04&prenom=…&nom=…&email=…), from the Tally redirect or the emails.
+  const FORM = "https://www.helloasso.com/associations/la-fourmiliere-les-roches/formulaires/2";
+  const HELLOASSO = "https://www.helloasso.com";
+  const q = new URLSearchParams(location.search);
+  const amount = parseFloat((q.get("montant") || "").replace(",", "."));
+  const prefill = {};
+  if (amount > 0) prefill.amount = amount;
+  if (q.get("prenom")) prefill.firstName = q.get("prenom");
+  if (q.get("nom")) prefill.lastName = q.get("nom");
+  if (q.get("email")) prefill.email = q.get("email");
+
+  if (prefill.amount) {
+    document.getElementById("intro").textContent =
+      `Merci de soutenir La Fourmilière. Le montant proposé, ${prefill.amount.toFixed(2).replace(".", ",")} €, correspond à vos intérêts nets ; vous pouvez le modifier. HelloAsso vous enverra le reçu fiscal (réduction d'impôt de 66 %).`;
+  }
+  document.getElementById("direct").href = FORM;
+
+  const iframe = document.getElementById("helloasso");
+  // HelloAsso documents the prefill fields but not the message envelope: a flat object is the documented key list.
+  const send = () => iframe.contentWindow.postMessage(prefill, HELLOASSO);
+  iframe.addEventListener("load", send);
+  window.addEventListener("message", (e) => {
+    if (e.source !== iframe.contentWindow || e.origin !== HELLOASSO || !e.data) return;
+    if (e.data.height) {
+      iframe.style.height = e.data.height + "px";
+      send(); // the widget is up: resend in case the load-time message came too early
+    }
+    if (e.data.scrollToTop) iframe.scrollIntoView({ behavior: "smooth" });
+  });
+  iframe.src = FORM + "/widget";
+</script>
+</body>
+</html>
