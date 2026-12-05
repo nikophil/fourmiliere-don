@@ -36,7 +36,8 @@
   </section>
 </main>
 <script>
-  // Personal values arrive in the link (?montant=55,04&prenom=…&nom=…&email=…), from the Tally redirect or the emails.
+  // Personal values arrive in the link (?montant=55,04&prenom=…&nom=…&email=…&adresse=…&cp=…&ville=…&naissance=AAAA-MM-JJ),
+  // from the Tally redirect or the confirmation emails.
   const FORM = "https://www.helloasso.com/associations/la-fourmiliere-les-roches/formulaires/3";
   const HELLOASSO = "https://www.helloasso.com";
   const params = new URLSearchParams(location.search);
@@ -48,6 +49,11 @@
   if (q.get("prenom")) prefill.firstName = q.get("prenom");
   if (q.get("nom")) prefill.lastName = q.get("nom");
   if (q.get("email")) prefill.email = q.get("email");
+  if (q.get("adresse")) prefill.address = q.get("adresse");
+  if (q.get("cp")) prefill.zipCode = q.get("cp");
+  if (q.get("ville")) prefill.city = q.get("ville");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(q.get("naissance"))) prefill.dateOfBirth = q.get("naissance");
+  if (prefill.firstName) prefill.country = "FRA"; // all associates live in France
 
   // The Tally redirect adds the chosen option ("Option 3 : …"): thank everyone, show the donation only for option 3.
   const option = q.get("option");
