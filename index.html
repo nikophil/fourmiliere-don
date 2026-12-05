@@ -10,7 +10,8 @@
   @media (prefers-color-scheme: dark) { :root { --fg: #ececea; --bg: #161615; --muted: #a8a8a2; --accent: #7cc49d; } }
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
   main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  h1, h2 { font-size: 1.5rem; margin: 0 0 8px; }
+  #merci { margin-bottom: 32px; }
   p { margin: 0 0 12px; color: var(--muted); }
   a { color: var(--accent); }
   iframe { display: block; width: 100%; height: 900px; border: 0; margin-top: 16px; }
@@ -18,10 +19,16 @@
 </head>
 <body>
 <main>
-  <h1>Don à La Fourmilière</h1>
+  <div id="merci" hidden>
+    <h1>Merci, vos réponses sont enregistrées.</h1>
+    <p>Un mail de confirmation vous sera envoyé prochainement.</p>
+  </div>
+  <section id="don">
+  <h2>Don à La Fourmilière</h2>
   <p id="intro">Merci de soutenir La Fourmilière. HelloAsso vous enverra le reçu fiscal (réduction d'impôt de 66 %).</p>
   <p>Le formulaire ne s'affiche pas ? <a id="direct" href="#">Ouvrir la page de don sur HelloAsso</a>.</p>
   <iframe id="helloasso" title="Formulaire de don HelloAsso" allow="payment"></iframe>
+  </section>
 </main>
 <script>
   // Personal values arrive in the link (?montant=55,04&prenom=…&nom=…&email=…), from the Tally redirect or the emails.
@@ -36,6 +43,12 @@
   if (q.get("prenom")) prefill.firstName = q.get("prenom");
   if (q.get("nom")) prefill.lastName = q.get("nom");
   if (q.get("email")) prefill.email = q.get("email");
+
+  // The Tally redirect adds the chosen option ("Option 3 : …"): thank everyone, show the donation only for option 3.
+  const option = q.get("option");
+  const withDonation = !option || option.startsWith("Option 3");
+  if (option) document.getElementById("merci").hidden = false;
+  document.getElementById("don").hidden = !withDonation;
 
   if (prefill.amount) {
     document.getElementById("intro").textContent =
@@ -55,7 +68,7 @@
     }
     if (e.data.scrollToTop) iframe.scrollIntoView({ behavior: "smooth" });
   });
-  iframe.src = FORM + "/widget";
+  if (withDonation) iframe.src = FORM + "/widget";
 </script>
 </body>
 </html>
