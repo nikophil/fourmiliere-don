@@ -27,8 +27,10 @@
   // Personal values arrive in the link (?montant=55,04&prenom=…&nom=…&email=…), from the Tally redirect or the emails.
   const FORM = "https://www.helloasso.com/associations/la-fourmiliere-les-roches/formulaires/3";
   const HELLOASSO = "https://www.helloasso.com";
-  const q = new URLSearchParams(location.search);
-  const amount = parseFloat((q.get("montant") || "").replace(",", "."));
+  const params = new URLSearchParams(location.search);
+  // A Tally mention left unresolved arrives as "{{uuid}}": treat it as missing rather than prefill it.
+  const q = { get: (k) => { const v = params.get(k) || ""; return v.includes("{{") ? "" : v; } };
+  const amount = parseFloat(q.get("montant").replace(",", "."));
   const prefill = {};
   if (amount > 0) prefill.amount = amount;
   if (q.get("prenom")) prefill.firstName = q.get("prenom");
