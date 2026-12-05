@@ -4,30 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Don à La Fourmilière</title>
+<title>Intérêts de votre compte courant d'associé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
-  :root { color-scheme: light dark; --fg: #1d1d1b; --bg: #fafaf7; --muted: #5c5c57; --accent: #2f6f4f; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ececea; --bg: #161615; --muted: #a8a8a2; --accent: #7cc49d; } }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
-  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1, h2 { font-size: 1.5rem; margin: 0 0 8px; }
-  #merci { margin-bottom: 32px; }
-  p { margin: 0 0 12px; color: var(--muted); }
+  /* Same look as the Tally form (light theme, Inter, 700px column, logo on top) so the redirect feels like one page. */
+  :root { color-scheme: light; --fg: rgb(55, 53, 47); --muted: rgba(55, 53, 47, 0.65); --accent: rgb(0, 112, 215); }
+  body { margin: 0; background: #fff; color: var(--fg); font: 16px/1.5 "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 700px; margin: 0 auto; padding: 60px 24px 80px; }
+  .logo { display: block; width: 100px; height: 100px; object-fit: contain; margin-bottom: 32px; }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--muted); }
   a { color: var(--accent); }
+  #merci { margin-bottom: 40px; }
+  #don h2 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
   iframe { display: block; width: 100%; height: 900px; border: 0; margin-top: 16px; }
 </style>
 </head>
 <body>
 <main>
+  <img class="logo" src="logo-clair-de-pierres.png" alt="Clair-de-Pierres">
   <div id="merci" hidden>
-    <h1>Merci, vos réponses sont enregistrées.</h1>
+    <p>Merci, vos réponses sont enregistrées.</p>
     <p>Un mail de confirmation vous sera envoyé prochainement.</p>
   </div>
   <section id="don">
-  <h2>Don à La Fourmilière</h2>
-  <p id="intro">Merci de soutenir La Fourmilière. HelloAsso vous enverra le reçu fiscal (réduction d'impôt de 66 %).</p>
-  <p>Le formulaire ne s'affiche pas ? <a id="direct" href="#">Ouvrir la page de don sur HelloAsso</a>.</p>
-  <iframe id="helloasso" title="Formulaire de don HelloAsso" allow="payment"></iframe>
+    <h2>Votre don à La Fourmilière</h2>
+    <p id="intro">Merci de soutenir La Fourmilière. HelloAsso vous enverra le reçu fiscal (réduction d'impôt de 66 %).</p>
+    <p class="muted">Le formulaire ne s'affiche pas ? <a id="direct" href="#">Ouvrir la page de don sur HelloAsso</a>.</p>
+    <iframe id="helloasso" title="Formulaire de don HelloAsso" allow="payment"></iframe>
   </section>
 </main>
 <script>
