@@ -27,6 +27,10 @@
   <div id="merci" hidden>
     <p>Merci, vos réponses sont enregistrées.</p>
     <p>Un mail de confirmation vous sera envoyé prochainement.</p>
+    <div id="virement" hidden>
+      <p>Vous recevrez le virement de vos intérêts sous 7 jours maximum.</p>
+      <p>Vous pouvez d'ores et déjà faire votre don à l'association La Fourmilière avec le formulaire HelloAsso ci-dessous. Si vous préférez le faire plus tard, vous retrouverez le lien vers ce formulaire dans votre mail de confirmation.</p>
+    </div>
   </div>
   <section id="don">
     <h2>Votre don à La Fourmilière</h2>
@@ -60,6 +64,7 @@
   const withDonation = !option || option.startsWith("Option 3");
   if (option) document.getElementById("merci").hidden = false;
   document.getElementById("don").hidden = !withDonation;
+  document.getElementById("virement").hidden = !withDonation; // inside #merci: never shown from the email link
 
   if (prefill.amount) {
     document.getElementById("intro").textContent =
